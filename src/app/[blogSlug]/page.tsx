@@ -12,6 +12,8 @@ import { buildMetadata, SITE } from "@/lib/metadata";
 import { BlogPostingSchema, BreadcrumbSchema } from "@/components/StructuredData";
 import { format } from "date-fns";
 import { enGB } from "date-fns/locale";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 
 export const revalidate = 3600;
 
@@ -93,6 +95,7 @@ export default async function Page({
       <BreadcrumbSchema
         items={[
           { name: "Home", path: "/" },
+          { name: "Blogs", path: "/blogs" },
           { name: blogPost.title, path: `/${blogPost.slug}` },
         ]}
       />
@@ -111,6 +114,15 @@ export default async function Page({
 
       <div className="absolute w-full h-full grid-background opacity-10" />
       <article className="w-full h-fit max-w-[1400px] pt-28 sm:pt-36 md:pt-44 pb-16 sm:pb-20 px-4 sm:px-6 z-50">
+        <div className="mb-4">
+          <Link
+            href="/blogs"
+            className="inline-flex items-center gap-1.5 text-sm font-sans text-white/80 hover:text-[#F49FB7] transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to all articles
+          </Link>
+        </div>
         <Card className="w-full p-5 sm:p-6 md:p-10 bg-[#272727] border-[#3f3f3f] text-white bg-opacity-60 font-sans">
           <div className="flex flex-col-reverse md:flex-row md:justify-between items-start md:items-center gap-6 sm:gap-8 mb-8 w-full">
             <div className="flex-1 w-full">

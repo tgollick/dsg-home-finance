@@ -29,6 +29,12 @@ export function Footer() {
                   About Us
                 </Link>
                 <Link
+                  href="/blogs"
+                  className="text-sm hover:text-[#F49FB7] transition-colors"
+                >
+                  Blogs
+                </Link>
+                <Link
                   href="/privacy"
                   className="text-sm hover:text-[#F49FB7] transition-colors"
                 >

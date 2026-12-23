@@ -10,6 +10,7 @@ const menuItems = [
   { name: "Home", href: "/" },
   { name: "Mortgages", href: "/mortgages" },
   { name: "Protection", href: "/protection" },
+  { name: "Blogs", href: "/blogs" },
   { name: "About Us", href: "/about" },
   { name: "Privacy Policy", href: "/privacy" },
 ];

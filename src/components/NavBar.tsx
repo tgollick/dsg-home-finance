@@ -14,8 +14,9 @@ const navItems = [
   { label: "Home", href: "/" },
   { label: "Mortgages", href: "/mortgages" },
   { label: "Protection", href: "/protection" },
-  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Blogs", href: "/blogs" },
   { label: "About Us", href: "/about" },
+  { label: "Privacy Policy", href: "/privacy" },
 ];
 
 const navItemVariants = {
@@ -96,7 +97,7 @@ const NavBar = () => {
           {/* Navigation Links for Desktop */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center md:gap-12 xl:gap-16 gap-4"
+            className="hidden lg:flex items-center lg:gap-8 xl:gap-12 gap-4"
           >
             {navItems.map((item, index) => {
               const activeClass =

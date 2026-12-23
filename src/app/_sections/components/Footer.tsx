@@ -8,14 +8,14 @@ export function Footer() {
   return (
     <div className="w-full flex flex-col items-center bg-[#1e1e1e] relative">
       <div className="dot-background absolute inset-0 opacity-5" />
-      <footer className="w-full max-w-[1400px] h-fit px-6 py-10 relative z-10">
-        <div className="w-full space-y-8 sm:space-y-12 text-[#777777]">
+      <footer className="w-full max-w-[1400px] h-fit px-5 sm:px-6 py-10 sm:py-12 relative z-10">
+        <div className="w-full space-y-8 sm:space-y-12 text-[#9ca3af]">
           {/* Navigation and CTA Section */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {/* Company Info */}
-            <div className="space-y-4">
-              <h3 className="text-[#ffffff] text-xl font-serif">Company</h3>
-              <nav className="flex flex-col space-y-2 font-sans">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="text-[#ffffff] text-lg sm:text-xl font-serif">Company</h3>
+              <nav className="flex flex-col space-y-2.5 font-sans">
                 <Link
                   href="/"
                   className="text-sm hover:text-[#F49FB7] transition-colors"
@@ -37,9 +37,9 @@ export function Footer() {
               </nav>
             </div>
             {/* Services */}
-            <div className="space-y-4">
-              <h3 className="text-[#ffffff] text-xl font-serif">Services</h3>
-              <nav className="flex flex-col space-y-2 font-sans">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="text-[#ffffff] text-lg sm:text-xl font-serif">Services</h3>
+              <nav className="flex flex-col space-y-2.5 font-sans">
                 <Link
                   href="/mortgages"
                   className="text-sm hover:text-[#F49FB7] transition-colors"
@@ -55,8 +55,8 @@ export function Footer() {
               </nav>
             </div>
             {/* Contact */}
-            <div className="space-y-4">
-              <h3 className="text-[#ffffff] text-xl font-serif">Contact</h3>
+            <div className="col-span-2 sm:col-span-1 space-y-3 sm:space-y-4">
+              <h3 className="text-[#ffffff] text-lg sm:text-xl font-serif">Contact</h3>
               <address className="space-y-2 font-sans not-italic">
                 <p className="text-sm">139 Westbrook Avenue</p>
                 <p className="text-sm">Margate, Kent</p>
@@ -69,7 +69,7 @@ export function Footer() {
                     01843 292935
                   </a>
                 </p>
-                <p className="text-sm">
+                <p className="text-sm break-all">
                   <a
                     href="mailto:david@dsgmortgages.com"
                     className="hover:text-[#F49FB7] transition-colors"
@@ -80,13 +80,13 @@ export function Footer() {
               </address>
             </div>
             {/* CTA Section */}
-            <div className="flex flex-col items-start lg:items-end gap-6">
+            <div className="col-span-2 sm:col-span-1 flex flex-col items-start lg:items-end gap-5">
               <Image
                 src={dsgWhite.src}
                 alt="DSG Home Finance"
                 width={140}
                 height={80}
-                className="w-auto h-24"
+                className="w-auto h-20 sm:h-24"
               />
 
               <CTAButton

@@ -1,25 +1,25 @@
 const BottomContact = () => {
   return (
-    <section className="w-full max-w-[1400px] h-full mx-auto py-20 px-6 xl:pt-20 pt-[575px]">
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif leading-tight mb-4">
+    <section className="w-full px-1 sm:px-0">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif leading-tight mb-4 sm:mb-6">
         What to Expect in Your First Chat
       </h2>
-      <div className="w-full max-w-[700px]">
-        <p className="text-sm sm:text-base font-sans mb-6">
+      <div className="w-full max-w-[700px] text-gray-700 leading-relaxed">
+        <p className="text-sm sm:text-base font-sans mb-5">
           This initial call is simply a no-pressure conversation to understand
           your goals and give you a clear roadmap. You&apos;ll need to share
           just two things:
         </p>
-        <ul className="text-sm sm:text-base font-sans mb-6 font-bold list-decimal pl-6">
+        <ol className="text-sm sm:text-base font-sans mb-6 font-bold text-gray-900 list-decimal pl-6 space-y-2">
           <li>The rough price of the property you&apos;re interested in.</li>
           <li>Your general household earnings (a ballpark figure is fine).</li>
-        </ul>
-        <p className="text-sm sm:text-base font-sans mb-6">
-          Our team is dedicated to providing personalized support throughout
+        </ol>
+        <p className="text-sm sm:text-base font-sans mb-5">
+          Our team is dedicated to providing personalised support throughout
           your journey. We understand that every client&apos;s needs are unique,
           and we are here to listen and guide you.
         </p>
-        <p className="text-sm sm:text-base font-sans mb-6">
+        <p className="text-sm sm:text-base font-sans mb-5">
           Whether you&apos;re a first-time buyer or looking to invest, we offer
           tailored solutions that align with your financial goals. Our experts
           will help you navigate the options available to you.

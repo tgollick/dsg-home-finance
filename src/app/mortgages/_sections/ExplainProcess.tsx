@@ -74,13 +74,13 @@ const ExplainProcess = () => {
   }, []);
 
   return (
-    <div className="w-full bg-white">
-      <div className="max-w-[1400px] mx-auto pt-14 pb-20 px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif mb-4">
+    <div className="w-full bg-white text-black">
+      <div className="max-w-[1400px] mx-auto py-14 sm:py-20 px-5 sm:px-6">
+        <div className="text-center mb-10 sm:mb-12">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif mb-3 sm:mb-4">
             Explaining The Process
           </h2>
-          <p className="text-sm sm:text-base font-sans mb-4 max-w-3xl mx-auto">
+          <p className="text-sm sm:text-base font-sans text-gray-700 mb-4 max-w-3xl mx-auto leading-relaxed">
             Understanding the mortgage process is key to a smooth journey. Our
             simple timeline walks you through each step, from initial inquiry to
             completing your dream home purchase, ensuring you&apos;re informed
@@ -115,20 +115,22 @@ const ExplainProcess = () => {
                   }`}
                 >
                   <div
-                    className={`bg-gray-50 rounded-lg p-6 shadow-md hover:shadow-lg transition-all duration-300 w-full relative ${
-                      activeStep === index ? "scale-105" : ""
+                    className={`bg-gray-50 rounded-xl p-5 sm:p-6 shadow-md hover:shadow-lg transition-all duration-300 w-full relative border ${
+                      activeStep === index
+                        ? "border-[#F49FB7] shadow-lg sm:scale-[1.03]"
+                        : "border-gray-100"
                     }`}
                   >
                     <div className="flex items-center gap-3 mb-2">
                       <div
-                        className={`flex items-center font-serif justify-center w-10 h-10 rounded-full bg-[#F49FB7] text-white text-2xl font-semibold ${
+                        className={`flex items-center font-serif justify-center w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full bg-[#F49FB7] text-white text-xl sm:text-2xl font-semibold ${
                           index % 2 === 1 ? "sm:order-last" : ""
                         }`}
                       >
                         {step.number}
                       </div>
                       <h3
-                        className={`text-2xl font-serif ${index % 2 === 1 ? "sm:text-right sm:flex-grow" : ""}`}
+                        className={`text-xl sm:text-2xl font-serif ${index % 2 === 1 ? "sm:text-right sm:flex-grow" : ""}`}
                       >
                         {step.title}
                       </h3>

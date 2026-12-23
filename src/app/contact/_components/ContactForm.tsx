@@ -176,26 +176,10 @@ export function ContactForm() {
 
   return (
     <>
-      <div
-        className="
-          absolute 
-          xl:top-60
-          top-[32rem]
-          md:top-[38rem]
-          lg:top-[40rem]
-          right-0
-          w-full 
-          max-w-[1200px]
-          xl:max-w-lg
-          p-6 
-          bg-white 
-          shadow-md 
-          rounded-md
-          z-50
-          font-sans
-        "
-      >
-        <h2 className="text-3xl md:text-4xl font-serif mb-4">Get in Contact</h2>
+      <div className="w-full p-5 sm:p-7 bg-white shadow-xl border border-gray-200 rounded-xl font-sans">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif mb-5 text-gray-900">
+          Get in Contact
+        </h2>
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -204,10 +188,12 @@ export function ContactForm() {
               name="firstName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-base">Full Name</FormLabel>
+                  <FormLabel className="text-sm sm:text-base text-gray-800">
+                    Full Name
+                  </FormLabel>
                   <FormControl>
                     <Input
-                      className="py-6 bg-gray-200"
+                      className="h-12 bg-gray-100 border-gray-200 text-base"
                       placeholder="Full Name"
                       {...field}
                     />
@@ -222,10 +208,13 @@ export function ContactForm() {
               name="emailAddress"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-base">Email Address</FormLabel>
+                  <FormLabel className="text-sm sm:text-base text-gray-800">
+                    Email Address
+                  </FormLabel>
                   <FormControl>
                     <Input
-                      className="py-6 bg-gray-200"
+                      type="email"
+                      className="h-12 bg-gray-100 border-gray-200 text-base"
                       placeholder="Email Address"
                       {...field}
                     />
@@ -240,10 +229,13 @@ export function ContactForm() {
               name="phoneNumber"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-base">Phone Number</FormLabel>
+                  <FormLabel className="text-sm sm:text-base text-gray-800">
+                    Phone Number
+                  </FormLabel>
                   <FormControl>
                     <Input
-                      className="py-6 bg-gray-200"
+                      type="tel"
+                      className="h-12 bg-gray-100 border-gray-200 text-base"
                       placeholder="Phone Number"
                       {...field}
                     />
@@ -258,10 +250,12 @@ export function ContactForm() {
               name="currentSituation"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-base">Current Situation</FormLabel>
+                  <FormLabel className="text-sm sm:text-base text-gray-800">
+                    Current Situation
+                  </FormLabel>
                   <FormControl>
                     <Input
-                      className="bg-gray-200 py-6"
+                      className="h-12 bg-gray-100 border-gray-200 text-base"
                       placeholder="Current Situation"
                       {...field}
                     />
@@ -279,12 +273,12 @@ export function ContactForm() {
               name="specificQuestions"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-base">
+                  <FormLabel className="text-sm sm:text-base text-gray-800">
                     Any Specific Questions?
                   </FormLabel>
                   <FormControl>
                     <Textarea
-                      className="bg-gray-200 h-[200px]"
+                      className="bg-gray-100 border-gray-200 min-h-[120px] sm:min-h-[150px] text-base"
                       placeholder="Any Specific Questions?"
                       {...field}
                     />
@@ -297,96 +291,100 @@ export function ContactForm() {
               )}
             />
 
-            <FormField
-              control={form.control}
-              name="date"
-              render={({ field }) => (
-                <FormItem className="flex flex-col">
-                  <FormLabel className="text-base">Date</FormLabel>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant={"outline"}
-                          className={cn(
-                            "w-full bg-gray-200 py-6 pl-3 text-left font-normal",
-                            !field.value && "text-muted-foreground"
-                          )}
-                        >
-                          {field.value ? (
-                            format(field.value, "PPP")
-                          ) : (
-                            <span>Pick a date</span>
-                          )}
-                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={field.value}
-                        onSelect={field.onChange}
-                        disabled={(date: Date) => {
-                          const today = new Date();
-                          const tomorrow = new Date(today);
-                          tomorrow.setDate(today.getDate() + 1);
-                          const day = date.getDay();
-                          return date < tomorrow || day === 0 || day === 6;
-                        }}
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
-                  <FormDescription>
-                    The date that works best for David to give you a call.
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="date"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel className="text-sm sm:text-base text-gray-800">
+                      Preferred Date
+                    </FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button
+                            variant={"outline"}
+                            className={cn(
+                              "w-full h-12 bg-gray-100 border-gray-200 px-3 text-left font-normal text-base sm:text-sm",
+                              !field.value && "text-muted-foreground"
+                            )}
+                          >
+                            {field.value ? (
+                              format(field.value, "PPP")
+                            ) : (
+                              <span>Pick a date</span>
+                            )}
+                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0 z-[1050]" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={field.value}
+                          onSelect={field.onChange}
+                          disabled={(date: Date) => {
+                            const today = new Date();
+                            const tomorrow = new Date(today);
+                            tomorrow.setDate(today.getDate() + 1);
+                            const day = date.getDay();
+                            return date < tomorrow || day === 0 || day === 6;
+                          }}
+                          initialFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-            <FormField
-              control={form.control}
-              name="time"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-base">Time</FormLabel>
-                  <FormControl>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button className="bg-gray-200 py-6 text-sm w-full text-black hover:bg-white">
-                          {field.value || "Select a time"}
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        {Array.from({ length: 17 }, (_, i) => {
-                          const hour = Math.floor(i / 2) + 9;
-                          const minute = i % 2 === 0 ? "00" : "30";
-                          const timeString = `${hour}:${minute.padStart(2, "0")}`;
-                          return (
-                            <DropdownMenuItem
-                              key={timeString}
-                              onClick={() => field.onChange(timeString)}
-                            >
-                              {timeString}
-                            </DropdownMenuItem>
-                          );
-                        })}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </FormControl>
-                  <FormDescription>
-                    The time that works best for you!
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+              <FormField
+                control={form.control}
+                name="time"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel className="text-sm sm:text-base text-gray-800">
+                      Preferred Time
+                    </FormLabel>
+                    <FormControl>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            className="bg-gray-100 border-gray-200 h-12 text-base sm:text-sm w-full justify-start text-black hover:bg-gray-200/70 font-normal"
+                          >
+                            {field.value || "Select a time"}
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent className="max-h-60 overflow-y-auto w-[var(--radix-dropdown-menu-trigger-width)] z-[1050]">
+                          {Array.from({ length: 17 }, (_, i) => {
+                            const hour = Math.floor(i / 2) + 9;
+                            const minute = i % 2 === 0 ? "00" : "30";
+                            const timeString = `${hour}:${minute.padStart(2, "0")}`;
+                            return (
+                              <DropdownMenuItem
+                                key={timeString}
+                                onClick={() => field.onChange(timeString)}
+                              >
+                                {timeString}
+                              </DropdownMenuItem>
+                            );
+                          })}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             <Button
               type="submit"
-              className="w-full text-lg h-full py-4 bg-[#F49FB7] hover:bg-[#ee7195]"
+              className="w-full text-base sm:text-lg h-12 sm:h-14 bg-[#F49FB7] hover:bg-[#ee7195] text-white"
             >
               <span className="flex items-center gap-2">
                 Send Message to David
@@ -539,7 +537,7 @@ export function ContactForm() {
               </div>
 
               {/* Footer */}
-              <div className="bg-gray-50 p-6 flex gap-3 justify-end border-t border-gray-200">
+              <div className="bg-gray-50 p-4 sm:p-6 flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 justify-end border-t border-gray-200">
                 <Button
                   variant="outline"
                   onClick={() => {
@@ -547,14 +545,14 @@ export function ContactForm() {
                     setPrivacyConsent(false);
                     setPendingFormData(null);
                   }}
-                  className="px-6"
+                  className="px-6 w-full sm:w-auto h-11"
                 >
                   Cancel
                 </Button>
                 <Button
                   onClick={handleFinalSubmit}
                   disabled={!privacyConsent || loading}
-                  className="bg-[#F49FB7] hover:bg-[#ee7195] px-6"
+                  className="bg-[#F49FB7] hover:bg-[#ee7195] px-6 w-full sm:w-auto h-11"
                 >
                   {loading ? (
                     <span className="flex items-center gap-2">

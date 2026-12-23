@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&family=Lexend+Deca:wght@100..900&display=swap");
 *,
 *::before,
 *::after {
@@ -44,12 +43,14 @@
 html {
   -webkit-font-smoothing: antialiased;
   text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
   min-height: 100vh;
   line-height: var(--line-height);
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 /* Remove default button/appearance styles */
@@ -392,6 +393,9 @@ a {
 }
 
 .blog-content {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+
   h1,
   h2,
   h3 {
@@ -402,15 +406,29 @@ a {
   }
 
   h1 {
-    font-size: 2rem;
+    font-size: 1.625rem;
   }
 
   h2 {
-    font-size: 1.75rem;
+    font-size: 1.375rem;
   }
 
   h3 {
-    font-size: 1.35rem;
+    font-size: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    h1 {
+      font-size: 2rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+    }
+
+    h3 {
+      font-size: 1.35rem;
+    }
   }
 
   p {

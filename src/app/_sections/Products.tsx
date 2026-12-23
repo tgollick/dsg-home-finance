@@ -16,12 +16,12 @@ const Products = () => {
 
   return (
     <div className="w-full flex items-center justify-center bg-[#1e1e1e] border-none">
-      <section className="w-full max-w-[1400px] pb-20 pt-56 sm:pt-48 md:pt-42 lg:pt-36 xl:pt-32 px-6 flex flex-col items-center text-center md:gap-10 gap-8">
+      <section className="w-full max-w-[1400px] py-14 sm:py-16 lg:py-20 px-5 sm:px-6 flex flex-col items-center text-center md:gap-10 gap-8">
         <div className="w-full max-w-[800px] text-white">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif leading-tight mb-6">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif leading-tight mb-4 sm:mb-6">
             With over 10,000+ Products Available
           </h2>
-          <p className="text-sm sm:text-base font-sans">
+          <p className="text-sm sm:text-base font-sans text-white/85 leading-relaxed">
             Here at DSG Home Finance, we are whole-of-market Mortgage Advisors.
             We do the mortgage comparisons and find a good deal for you. With
             access to over 50 lenders and thousands of products, you can be
@@ -30,17 +30,19 @@ const Products = () => {
         </div>
 
         <div className="w-full max-w-4xl">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-6 mb-2 sm:mb-6">
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className="flex flex-col items-center p-6 bg-white/5 rounded-lg backdrop-blur-sm border border-white/10"
+                className="flex flex-col items-center justify-center p-3.5 sm:p-6 bg-white/5 rounded-xl backdrop-blur-sm border border-white/10"
               >
-                <stat.icon className="w-8 h-8 text-[#F49FB7] mb-3" />
-                <div className="text-3xl font-bold text-white mb-1">
+                <stat.icon className="w-6 h-6 sm:w-8 sm:h-8 text-[#F49FB7] mb-2 sm:mb-3" />
+                <div className="text-xl sm:text-3xl font-bold text-white mb-0.5 sm:mb-1">
                   {stat.number}
                 </div>
-                <div className="text-sm text-white/80">{stat.label}</div>
+                <div className="text-[11px] sm:text-sm text-white/80 leading-tight">
+                  {stat.label}
+                </div>
               </div>
             ))}
           </div>

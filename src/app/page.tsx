@@ -2,6 +2,7 @@
 import { buildMetadata } from "@/lib/metadata";
 import NavBar from "@/components/NavBar";
 import Hero from "./_sections/Hero";
+import MortgageCalculator from "./_sections/components/MortgageCalculator";
 import Products from "./_sections/Products";
 import Testimonials from "./_sections/Testimonials";
 import PopularProducts from "./_sections/PopularProducts";
@@ -26,6 +27,9 @@ export default async function Home() {
       <MortgageBrokerSchema />
       <NavBar />
       <Hero />
+      <div className="w-full bg-[#1e1e1e] px-4 sm:px-6 pt-2 pb-4 sm:pb-6">
+        <MortgageCalculator className="-mt-12 sm:-mt-16 lg:-mt-20" />
+      </div>
       <Products />
       <Testimonials />
       <PopularProducts />

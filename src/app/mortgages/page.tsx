@@ -2,6 +2,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { BreadcrumbSchema } from "@/components/StructuredData";
 import NavBar from "@/components/NavBar";
 import Hero from "./_sections/Hero";
+import MortgageCalculator from "../_sections/components/MortgageCalculator";
 import PopularProducts from "./_sections/PopularProducts";
 import WhyDavid from "./_sections/WhyDavid";
 import Reviews from "./_sections/Reviews";
@@ -31,6 +32,9 @@ export default function Mortgages() {
       />
       <NavBar />
       <Hero />
+      <div className="w-full bg-white px-4 sm:px-6 pt-2 pb-4 sm:pb-6">
+        <MortgageCalculator className="-mt-12 sm:-mt-16 lg:-mt-20" />
+      </div>
       <PopularProducts />
       <Reviews />
       <WhyDavid />

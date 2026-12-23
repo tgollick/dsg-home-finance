@@ -9,7 +9,6 @@ import {
 import { motion } from "motion/react";
 import React from "react";
 import Link from "next/link";
-import MortgageCalculator from "../../_sections/components/MortgageCalculator";
 
 const Hero = () => {
   const handleScroll = (targetId: string) => {
@@ -27,7 +26,6 @@ const Hero = () => {
   return (
     <div className="relative w-full h-fit bg-[#1e1e1e] flex items-center justify-center">
       <div className="w-full h-full z-0 puzzle-background absolute opacity-10"></div>
-      <MortgageCalculator />
       <div
         className="absolute inset-0 z-0 opacity-25"
         style={{
@@ -37,35 +35,44 @@ const Hero = () => {
           backgroundSize: "100% 100%",
         }}
       />
-      <section className="relative w-full max-w-[1400px] h-full flex items-center justify-center px-6">
-        <div className="w-full mx-auto relative pt-44 pb-[440px] sm:pb-72 md:pb-64 sm:pt-48 md:pt-56 flex items-center justify-between">
+      <section className="relative w-full max-w-[1400px] h-full flex items-center justify-center px-5 sm:px-6">
+        <div className="w-full mx-auto relative pt-28 pb-28 sm:pt-36 sm:pb-32 md:pt-44 md:pb-36 lg:pt-48 lg:pb-40 flex items-center justify-between gap-8">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex flex-col items-center md:items-start gap-8 md:gap-10 text-white text-center md:text-left max-w-2xl"
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="flex flex-col items-center md:items-start gap-6 sm:gap-8 text-white text-center md:text-left max-w-2xl w-full"
           >
-            <div className="flex flex-col text-center items-center sm:items-start sm:text-start w-full">
+            <div className="flex flex-col text-center items-center md:items-start md:text-left w-full">
               <h1 className="sr-only">
                 Over 4000 mortgages completed by David Gollick — DSG Home Finance, Margate
               </h1>
-              <div aria-hidden="true" className="flex flex-col text-center items-center sm:items-start sm:text-start w-full">
-                <span className="text-3xl sm:text-4xl md:text-5xl font-serif leading-tight">Over</span>
-                <span className="text-[120px] sm:text-[140px] md:text-[160px] lg:text-[180px] xl:text-[200px] font-serif leading-tight mt-[-30px] text-[#F49FB7]">4000+</span>
-                <span className="text-3xl sm:text-4xl md:text-5xl font-serif leading-tight mt-[-10px]">Mortgages Completed by David</span>
+              <div
+                aria-hidden="true"
+                className="flex flex-col text-center items-center md:items-start md:text-left w-full"
+              >
+                <span className="text-2xl sm:text-4xl md:text-5xl font-serif leading-tight">
+                  Over
+                </span>
+                <span className="text-[80px] sm:text-[120px] md:text-[150px] lg:text-[176px] font-serif leading-[0.95] my-1 text-[#F49FB7]">
+                  4000+
+                </span>
+                <span className="text-2xl sm:text-4xl md:text-5xl font-serif leading-tight">
+                  Mortgages Completed by David
+                </span>
               </div>
             </div>
-            <div className="font-sans flex sm:flex-row flex-col items-center gap-3 w-full">
+            <div className="font-sans flex sm:flex-row flex-col items-center gap-3 w-full sm:w-auto">
               <Button
                 onClick={() => handleScroll("popular-products")}
-                className="w-full sm:w-auto text-black bg-white hover:bg-gray-200 transition text-sm md:text-base"
+                className="w-full sm:w-auto h-11 sm:h-10 px-6 text-black bg-white hover:bg-gray-200 transition text-sm md:text-base"
               >
                 See Popular Mortgages
                 <LucideHouse />
               </Button>
               <Button
                 asChild
-                className="w-full sm:w-auto bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base"
+                className="w-full sm:w-auto h-11 sm:h-10 px-6 bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base"
               >
                 <Link href="/contact">
                   Make Yours Next

@@ -1,4 +1,4 @@
-import Zurich from "./Zurich.svg";
+import Zurich from "./Zurich.png";
 import Guardian from "./Guardian.png";
 import Vitality from "./Vitality.png";
 import LV from "./LV.png";

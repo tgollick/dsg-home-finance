@@ -42,10 +42,10 @@ const milestones: Milestone[] = [
 
 export const TimelineSection: React.FC = () => {
   return (
-    <section className="w-full bg-white py-20">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-6">
-        <div className="max-w-4xl mx-auto text-center mb-14">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif mb-8 text-black">
+    <section className="w-full bg-white py-14 sm:py-20">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-6">
+        <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-14">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif leading-tight mb-5 sm:mb-8 text-black">
             From Humble Beginnings to Your{" "}
             <span className="border-b-4 border-[#E5A1B7]">Trusted Partner</span>
           </h2>

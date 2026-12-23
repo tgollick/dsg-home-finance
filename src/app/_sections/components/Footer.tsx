@@ -57,11 +57,27 @@ export function Footer() {
             {/* Contact */}
             <div className="space-y-4">
               <h3 className="text-[#ffffff] text-xl font-serif">Contact</h3>
-              <div className="space-y-2 font-sans">
+              <address className="space-y-2 font-sans not-italic">
                 <p className="text-sm">139 Westbrook Avenue</p>
                 <p className="text-sm">Margate, Kent</p>
                 <p className="text-sm">CT9 5HH</p>
-              </div>
+                <p className="text-sm pt-1">
+                  <a
+                    href="tel:+441843292935"
+                    className="hover:text-[#F49FB7] transition-colors"
+                  >
+                    01843 292935
+                  </a>
+                </p>
+                <p className="text-sm">
+                  <a
+                    href="mailto:david@dsgmortgages.com"
+                    className="hover:text-[#F49FB7] transition-colors"
+                  >
+                    david@dsgmortgages.com
+                  </a>
+                </p>
+              </address>
             </div>
             {/* CTA Section */}
             <div className="flex flex-col items-start lg:items-end gap-6">

@@ -4,12 +4,10 @@ import { Button } from "@/components/ui/button";
 import { LucideHouse, LucideShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
 import React from "react";
+import Link from "next/link";
 import MortgageCalculator from "./components/MortgageCalculator";
-import { useRouter } from "next/navigation";
 
 const Hero = () => {
-  const router = useRouter();
-
   return (
     <div className=" w-full h-fit relative bg-[#1e1e1e] bg-[url('/MargateHeroBG.png')] bg-cover bg-bottom flex items-center justify-center">
       <MortgageCalculator />
@@ -42,18 +40,22 @@ const Hero = () => {
             </p>
             <div className="font-sans flex sm:flex-row flex-col items-center gap-3 w-full">
               <Button
-                onClick={() => router.push("/mortgages")}
+                asChild
                 className="w-full sm:w-auto text-black bg-white hover:bg-gray-200 transition text-sm md:text-base"
               >
-                Explore Mortgages
-                <LucideHouse />
+                <Link href="/mortgages">
+                  Explore Mortgages
+                  <LucideHouse />
+                </Link>
               </Button>
               <Button
-                onClick={() => router.push("/protection")}
+                asChild
                 className="w-full sm:w-auto bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base"
               >
-                Explore Protection
-                <LucideShieldCheck />
+                <Link href="/protection">
+                  Explore Protection
+                  <LucideShieldCheck />
+                </Link>
               </Button>
             </div>
           </motion.div>

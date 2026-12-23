@@ -89,7 +89,7 @@ const ProductCarousel = () => {
                       {product.description}
                     </div>
                     <div>
-                      <span className="font-semibold">Who its for: </span>
+                      <span className="font-semibold">Who it&apos;s for: </span>
                       {product.forWho}
                     </div>
                   </div>

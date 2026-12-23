@@ -107,7 +107,7 @@ export const TimelineSection: React.FC = () => {
                 >
                   <div className="aspect-[16/10] sm:aspect-[4/3] relative rounded-lg overflow-hidden shadow-md">
                     <Image
-                      src={milestone.image || "/placeholder.svg"}
+                      src={milestone.image}
                       alt={milestone.title}
                       fill
                       className="object-cover hover:scale-105 transition-transform duration-300"

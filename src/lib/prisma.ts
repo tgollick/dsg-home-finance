@@ -3,7 +3,6 @@ import { PrismaClient, Prisma } from "@prisma/client";
 import { env } from "@/lib/env";
 
 declare global {
-  // eslint-disable-next-line no-var
   var prisma: PrismaClient | undefined;
 }
 

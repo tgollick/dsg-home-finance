@@ -92,7 +92,7 @@ const OtherServices = () => {
                 Mortgages
               </p>
               <p className="text-gray-400 font-normal">
-                With many more products available on referal...
+                With many more products available on referral...
               </p>
             </div>
 
@@ -128,7 +128,7 @@ const OtherServices = () => {
                       <div className="flex flex-col">
                         <div className="relative w-full h-48 lg:h-72 shrink-0">
                           <Image
-                            src={service.img || "/placeholder.svg"}
+                            src={service.img}
                             alt={service.alt}
                             className="object-cover w-full h-full"
                             fill

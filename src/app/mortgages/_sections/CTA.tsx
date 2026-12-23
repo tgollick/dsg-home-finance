@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { redirect } from "next/navigation";
+import Link from "next/link";
 
 export default function CTA() {
   return (
@@ -32,16 +32,16 @@ export default function CTA() {
           </p>
 
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <button
+            <Link
+              href="/contact"
               className="group relative inline-flex items-center justify-center bg-white font-sans hover:bg-gray-50 
                      text-gray-900 rounded-md px-4 py-2 sm:px-6 sm:py-3 text-base sm:text-lg 
                      font-semibold transition-all duration-200 ease-in-out
                      shadow-[0_0_0_3px_rgba(255,255,255,0.1)] hover:shadow-[0_0_0_3px_rgba(255,255,255,0.2)]"
-              onClick={() => redirect("/contact")}
             >
               Start your Mortgage Journey
               <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
-            </button>
+            </Link>
           </motion.div>
 
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-2xl mx-auto">

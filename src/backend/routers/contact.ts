@@ -22,6 +22,38 @@ type UserContact = {
   count: number;
 };
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function buildCalendarDatesParam(date: Date, time: string): string {
+  const [hoursStr, minutesStr] = time.split(":");
+  const hours = Number.parseInt(hoursStr || "9", 10);
+  const minutes = Number.parseInt(minutesStr || "0", 10);
+
+  const start = new Date(date);
+  start.setHours(
+    Number.isNaN(hours) ? 9 : hours,
+    Number.isNaN(minutes) ? 0 : minutes,
+    0,
+    0
+  );
+  const end = new Date(start.getTime() + 30 * 60 * 1000);
+
+  const fmt = (d: Date) =>
+    d
+      .toISOString()
+      .replace(/[-:]/g, "")
+      .replace(/\.\d{3}Z$/, "Z");
+
+  return `${fmt(start)}/${fmt(end)}`;
+}
+
 export const contactRouter = createTRPCRouter({
   getContacts: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.userContact.findMany({
@@ -47,6 +79,9 @@ export const contactRouter = createTRPCRouter({
       const firstName = names[0] || "";
       const lastName = names.length > 1 ? names[names.length - 1] : "";
 
+      const formattedDate = date.toLocaleDateString("en-GB");
+      const currentYear = new Date().getFullYear();
+
       try {
         const newContact = await ctx.prisma.userContact.create({
           data: {
@@ -55,16 +90,21 @@ export const contactRouter = createTRPCRouter({
             phone,
             situation,
             other,
-            date: date.toLocaleDateString(),
+            date: formattedDate,
             time,
           },
         });
 
+        const calendarDates = buildCalendarDatesParam(date, time);
+
         const generateContactEmail = (
           name: string,
-          date: string,
-          time: string
+          appointmentDate: string,
+          appointmentTime: string
         ) => {
+          const safeName = escapeHtml(name);
+          const safeDate = escapeHtml(appointmentDate);
+          const safeTime = escapeHtml(appointmentTime);
           return `
             <!DOCTYPE html>
             <html lang="en">
@@ -182,12 +222,12 @@ export const contactRouter = createTRPCRouter({
               <div class="container">
                 <div class="header">🏡 Your Mortgage Consultation is Confirmed</div>
                 <div class="content">
-                  <h2>Hi ${name}, we're looking forward to speaking with you!</h2>
+                  <h2>Hi ${safeName}, we're looking forward to speaking with you!</h2>
                   <p>Your first mortgage consultation is scheduled. This is a great opportunity to discuss your options, ask questions, and get expert guidance.</p>
                   
                   <div class="appointment-details">
-                    <p><strong>📅 Date:</strong> ${date}</p>
-                    <p><strong>⏰ Time:</strong> ${time}</p>
+                    <p><strong>📅 Date:</strong> ${safeDate}</p>
+                    <p><strong>⏰ Time:</strong> ${safeTime}</p>
                     <p><strong>📞 Format:</strong> Phone Call or Zoom (details will be sent separately)</p>
                   </div>
         
@@ -206,7 +246,7 @@ export const contactRouter = createTRPCRouter({
                   </ul>
         
                   <a
-                    href="https://www.google.com/calendar/render?action=TEMPLATE&text=DSG+Mortgage+Call&dates=20250613T143000Z/20250613T150000Z&details=Initial+mortgage+consultation+with+DSG+Home+Finance.&location=Google+Meet&sf=true&output=xml"
+                    href="https://www.google.com/calendar/render?action=TEMPLATE&text=DSG+Mortgage+Call&dates=${calendarDates}&details=Initial+mortgage+consultation+with+DSG+Home+Finance.&location=Phone+Call&sf=true&output=xml"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="button"
@@ -217,7 +257,7 @@ export const contactRouter = createTRPCRouter({
                   <p>If you need to reschedule or have any urgent questions, simply reply to this email.</p>
                 </div>
                 <div class="footer">
-                  <p>&copy; 2024 DSG Home Finance. FCA Regulated Mortgage Advisors.</p>
+                  <p>&copy; ${currentYear} DSG Home Finance. FCA Regulated Mortgage Advisors.</p>
                 </div>
               </div>
             </body>
@@ -227,13 +267,20 @@ export const contactRouter = createTRPCRouter({
 
         const generateBrokerNotificationEmail = (
           name: string,
-          email: string,
-          phone: string,
-          date: string,
-          time: string,
-          situation: string,
-          otherInfo: string,
+          clientEmail: string,
+          clientPhone: string,
+          appointmentDate: string,
+          appointmentTime: string,
+          clientSituation: string,
+          otherInfo: string
         ) => {
+          const safeName = escapeHtml(name);
+          const safeEmail = escapeHtml(clientEmail);
+          const safePhone = escapeHtml(clientPhone);
+          const safeDate = escapeHtml(appointmentDate);
+          const safeTime = escapeHtml(appointmentTime);
+          const safeSituation = escapeHtml(clientSituation);
+          const safeOther = escapeHtml(otherInfo);
           return `
             <!DOCTYPE html>
             <html lang="en">
@@ -335,13 +382,13 @@ export const contactRouter = createTRPCRouter({
                   <p>You have a new mortgage consultation request from a potential client. Here are the details:</p>
                   
                   <div class="details">
-                    <p><strong>👤 Client Name:</strong> ${name}</p>
-                    <p><strong>📧 Email:</strong> ${email}</p>
-                    <p><strong>📞 Phone:</strong> ${phone}</p>
-                    <p><strong>📅 Requested Appointment Date:</strong> ${date}</p>
-                    <p><strong>⏰ Requested Time:</strong> ${time}</p>
-                    <p><strong> Situation:</strong> ${situation}</p>
-                    <p><strong> Additional Information:</strong> ${otherInfo}</p>
+                    <p><strong>👤 Client Name:</strong> ${safeName}</p>
+                    <p><strong>📧 Email:</strong> ${safeEmail}</p>
+                    <p><strong>📞 Phone:</strong> ${safePhone}</p>
+                    <p><strong>📅 Requested Appointment Date:</strong> ${safeDate}</p>
+                    <p><strong>⏰ Requested Time:</strong> ${safeTime}</p>
+                    <p><strong> Situation:</strong> ${safeSituation}</p>
+                    <p><strong> Additional Information:</strong> ${safeOther}</p>
                   </div>
         
                   <p>Please review the details and get in touch with the client as soon as possible to confirm or reschedule the appointment.</p>
@@ -349,7 +396,7 @@ export const contactRouter = createTRPCRouter({
                   <p>If you need to reach out to the client or have any questions, you can contact them at the details provided above.</p>
                 </div>
                 <div class="footer">
-                  <p>&copy; 2024 DSG Home Finance. FCA Regulated Mortgage Advisors.</p>
+                  <p>&copy; ${currentYear} DSG Home Finance. FCA Regulated Mortgage Advisors.</p>
                 </div>
               </div>
             </body>
@@ -376,7 +423,7 @@ export const contactRouter = createTRPCRouter({
               subject: "First step towards your Mortgage! - DSG HOME FINANCE",
               html: generateContactEmail(
                 fullname,
-                date.toLocaleDateString(),
+                formattedDate,
                 time
               ),
             },
@@ -388,7 +435,7 @@ export const contactRouter = createTRPCRouter({
                 fullname,
                 email,
                 phone,
-                date.toLocaleDateString(),
+                formattedDate,
                 time,
                 situation,
                 other

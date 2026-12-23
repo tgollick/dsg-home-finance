@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { z } from "zod";
 import { trpc } from "../../../../../../utils/providers/TrpcProviders";
 import { useForm } from "react-hook-form";
@@ -41,9 +41,6 @@ type FormValues = z.infer<typeof formSchema>;
 
 const EditBlog = ({ blogSlug }: { blogSlug: string }) => {
   const router = useRouter();
-
-  const [editLoading, setEditLoading] = useState(false);
-  const [deleteLoading, setDeleteLoading] = useState(false);
 
   const utils = trpc.useUtils();
 
@@ -119,12 +116,10 @@ const EditBlog = ({ blogSlug }: { blogSlug: string }) => {
   }, [data, form]);
 
   const onSubmit = (values: FormValues) => {
-    setEditLoading(true);
     editBlog.mutate({
       slug: blogSlug,
       ...values,
     });
-    setEditLoading(false);
   };
 
   if (isLoading) {
@@ -279,8 +274,8 @@ const EditBlog = ({ blogSlug }: { blogSlug: string }) => {
                 <CardDescription>Save changes or delete this blog post.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Button type="submit" disabled={editLoading} className="w-full">
-                  {editLoading ? (
+                <Button type="submit" disabled={editBlog.isPending} className="w-full">
+                  {editBlog.isPending ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
                       Saving blog...
@@ -298,14 +293,13 @@ const EditBlog = ({ blogSlug }: { blogSlug: string }) => {
                   variant="outline"
                   className="w-full border-destructive/30 text-destructive hover:bg-destructive hover:text-destructive-foreground"
                   onClick={() => {
-                    setDeleteLoading(true);
                     deleteBlog.mutate({
                       slug: blogSlug,
                     });
                   }}
-                  disabled={deleteLoading}
+                  disabled={deleteBlog.isPending}
                 >
-                  {deleteLoading ? (
+                  {deleteBlog.isPending ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
                       Deleting blog...

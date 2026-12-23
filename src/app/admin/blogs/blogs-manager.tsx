@@ -92,7 +92,7 @@ export function BlogsManager({ initialData }: { initialData: BlogPost[] }) {
                 className="relative block aspect-[16/10] w-full overflow-hidden bg-muted"
               >
                 <Image
-                  src={post.image || "/placeholder.svg"}
+                  src={post.image || "/og-default.jpg"}
                   alt={post.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"

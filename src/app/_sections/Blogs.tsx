@@ -18,49 +18,62 @@ export async function BlogSection() {
               Our Blog Posts
             </h2>
             <p className="text-sm sm:text-base font-sans mb-2">
-              We always like to keep you up to date, thats why DSG Home Finance
-              is committed to producing blog posts relating to the current
-              events.
+              We always like to keep you up to date — that&apos;s why DSG Home
+              Finance is committed to sharing practical mortgage and housing
+              market insights.
             </p>
           </div>
           <div className="grid gap-6">
-            {top3Blogs.map((post) => (
-              <Card
-                key={post.title}
-                className="overflow-hidden transition-shadow hover:shadow-md"
-              >
-                <Link href={"/" + post.slug} className="flex flex-col md:flex-row">
-                  <div className="relative w-full md:w-[240px] h-48 shrink-0">
-                    <Image
-                      src={post.image || "/placeholder.svg"}
-                      alt={post.metaTitle || post.title}
-                      className="object-cover h-full"
-                      width="500"
-                      height="500"
-                    />
-                  </div>
-                  <div className="flex flex-col justify-between p-6">
-                    <div className="space-y-2">
-                      <h3 className="text-2xl font-serif leading-tight">
-                        &quot;{post.title}&quot;
-                      </h3>
-                      <p className="text-sm text-muted-foreground font-sans line-clamp-3">
-                        {post.metaDescription}
-                      </p>
+            {top3Blogs.map((post) => {
+              const wordCount = post.content
+                .replace(/<[^>]*>/g, " ")
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean).length;
+              const readMinutes = Math.max(1, Math.round(wordCount / 200));
+              const publishedDate = new Date(post.createdAt);
+
+              return (
+                <Card
+                  key={post.id}
+                  className="overflow-hidden transition-shadow hover:shadow-md"
+                >
+                  <Link
+                    href={"/" + post.slug}
+                    className="flex flex-col md:flex-row"
+                  >
+                    <div className="relative w-full md:w-[240px] h-48 shrink-0">
+                      <Image
+                        src={post.image || "/og-default.jpg"}
+                        alt={post.metaTitle || post.title}
+                        className="object-cover h-full"
+                        width={500}
+                        height={500}
+                      />
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mt-4 font-sans">
-                      <time dateTime={String(post.createdAt)}>
-                        {format(new Date(post.createdAt), "dd MMMM yyyy", {
-                          locale: enGB,
-                        })}
-                      </time>
-                      <span>·</span>
-                      <span>4 minute read</span>
+                    <div className="flex flex-col justify-between p-6">
+                      <div className="space-y-2">
+                        <h3 className="text-2xl font-serif leading-tight">
+                          {post.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground font-sans line-clamp-3">
+                          {post.metaDescription}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground mt-4 font-sans">
+                        <time dateTime={publishedDate.toISOString()}>
+                          {format(publishedDate, "dd MMMM yyyy", {
+                            locale: enGB,
+                          })}
+                        </time>
+                        <span>·</span>
+                        <span>{readMinutes} minute read</span>
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              </Card>
-            ))}
+                  </Link>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>

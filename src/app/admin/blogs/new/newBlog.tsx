@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { z } from "zod";
 import { trpc } from "../../../../../utils/providers/TrpcProviders";
 import { useForm } from "react-hook-form";
@@ -41,7 +41,6 @@ type FormValues = z.infer<typeof formSchema>;
 
 export default function NewBlog() {
   const router = useRouter();
-  const [editLoading, setEditLoading] = useState(false);
   const utils = trpc.useUtils();
 
   const addBlog = trpc.blogRouter.addBlog.useMutation({
@@ -51,6 +50,7 @@ export default function NewBlog() {
         title: "Blog Added",
         description: "Your blog has been added successfully.",
       });
+      router.push("/admin/blogs");
     },
     onError: (error) => {
       console.error(error);
@@ -95,7 +95,6 @@ export default function NewBlog() {
   }, [watchedTitle, watchedContent, form]);
 
   const onSubmit = (values: FormValues) => {
-    setEditLoading(true);
     addBlog.mutate({
       title: values.title,
       author: values.author,
@@ -104,8 +103,6 @@ export default function NewBlog() {
       metaDescription: values.metaDescription,
       content: values.content,
     });
-    setEditLoading(false);
-    router.push("/admin/blogs");
   };
 
   return (
@@ -239,8 +236,8 @@ export default function NewBlog() {
                 <CardDescription>Save the new blog or return to the blog list.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Button type="submit" disabled={editLoading} className="w-full">
-                  {editLoading ? (
+                <Button type="submit" disabled={addBlog.isPending} className="w-full">
+                  {addBlog.isPending ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
                       Saving...

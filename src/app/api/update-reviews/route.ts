@@ -13,9 +13,12 @@ export async function POST() {
     });
   } catch (e) {
     console.error("Error updating reviews:", e);
-    return NextResponse.json({
-      code: "ERROR",
-      message: "Failed to update google reviews.",
-    });
+    return NextResponse.json(
+      {
+        code: "ERROR",
+        message: "Failed to update google reviews.",
+      },
+      { status: 500 }
+    );
   }
 }

@@ -1,8 +1,6 @@
-"use client";
-
 import React, { ReactNode } from "react";
+import Link from "next/link";
 import { Button } from "./ui/button";
-import { useRouter } from "next/navigation";
 
 type Props = {
   route: string;
@@ -14,14 +12,15 @@ type Props = {
 };
 
 const CTAButton = (props: Props) => {
-  const router = useRouter();
   return (
     <Button
-      onClick={() => router.push(props.route)}
-      className={`${props.bgColor} ${props.textColor} ${props.hoverColor} text-sm md:text-base w-full md:w-fit font-sans`}
+      asChild
+      className={`${props.bgColor} ${props.textColor} ${props.hoverColor ?? ""} text-sm md:text-base w-full md:w-fit font-sans`}
     >
-      {props.text}
-      {props.icon}
+      <Link href={props.route}>
+        {props.text}
+        {props.icon}
+      </Link>
     </Button>
   );
 };

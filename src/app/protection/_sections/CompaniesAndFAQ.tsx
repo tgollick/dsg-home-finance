@@ -1,4 +1,5 @@
 import CTAButton from "@/components/CTAButton";
+import { FAQSchema } from "@/components/StructuredData";
 import {
   Accordion,
   AccordionItem,
@@ -44,6 +45,7 @@ const faqData = [
 const CompaniesAndFAQ = () => {
   return (
     <div className="w-full bg-[#1e1e1e] relative z-0">
+      <FAQSchema items={faqData} />
       <div className="absolute inset-0 bg-gradient-to-t from-[#F49FB7]/10 to-[#1e1e1e]/60 z-[-5]"></div>
       <div className="grid-background absolute w-full h-full opacity-5 z-[-10]" />
       <section className="mx-auto w-full max-w-[1400px] pb-14 pt-20 px-6 flex flex-col items-center text-center md:gap-10 gap-8">
@@ -53,10 +55,11 @@ const CompaniesAndFAQ = () => {
           </h2>
           <p className="text-sm sm:text-base font-sans">
             David partners exclusively with award-winning industry leaders —
-            including, life insurance, and home protection specialists—to ensure
-            you receive tailored, reliable solutions. Every provider is vetted
-            for exceptional service, flexible products, and proven claims
-            support, so your mortgage journey stays secure at every step.
+            including life insurance, critical illness, and home protection
+            specialists — to ensure you receive tailored, reliable solutions.
+            Every provider is vetted for exceptional service, flexible products,
+            and proven claims support, so your mortgage journey stays secure at
+            every step.
           </p>
         </div>
         <div className="hidden sm:block">

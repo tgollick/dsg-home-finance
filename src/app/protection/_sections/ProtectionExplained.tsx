@@ -23,8 +23,8 @@ const ProtectionExplained = () => {
             Home Finance.
           </p>
           <p className="text-sm sm:text-base font-sans mb-8">
-            Check out this short video which breaks down the need for protection
-            and explains some of the product we offer such as:
+            Here are some of the core protection products we offer to help keep
+            you, your family, and your home secure:
           </p>
           <div className="text-sm sm:text-base font-sans font-bold flex flex-col gap-4 mb-8 items-center">
             <p className="flex items-center gap-2">

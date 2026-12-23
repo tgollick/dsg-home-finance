@@ -19,7 +19,7 @@ const PopularProducts = () => {
           <p className="text-sm sm:text-base font-sans">
             We offer a comprehensive range of products designed to suit
             virtually any need or situation. However, some options stand out as
-            favorites among our clients. Below, you will find an overview of the
+            favourites among our clients. Below, you will find an overview of the
             most popular products we provide, tailored to meet diverse
             requirements.
           </p>
@@ -37,7 +37,7 @@ const PopularProducts = () => {
           <Product
             title={"First Time Buyer"}
             img={FirstTimeBuyer}
-            alt={"Phot of Family together with child on shoulders."}
+            alt={"Family together with child on shoulders."}
             content={
               "Starting your journey on the property ladder? We offer tailored mortgage solutions to simplify the process and guide you every step of the way."
             }
@@ -45,15 +45,15 @@ const PopularProducts = () => {
           <Product
             title={"Re-Mortgages"}
             img={Remortgage}
-            alt={"Photo of backgarden of a house"}
+            alt={"Back garden of a family house."}
             content={
               "Save money, switch deals, or release equity with tailored remortgage solutions designed to meet your goals, with our help every step of the way."
             }
           />
         </div>
         <CTAButton
-          route={"/mortgages"}
-          text={"Explore Mortgage Products"}
+          route={"/contact"}
+          text={"Speak to David About Your Mortgage"}
           icon={<LucideHouse />}
           textColor={"text-[#F49FB7]"}
           bgColor={"bg-[#1e1e1e]"}

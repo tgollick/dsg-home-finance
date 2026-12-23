@@ -14,7 +14,7 @@ const Product = (props: Props) => {
       <div className="flex flex-col">
         <div className="relative w-full shrink-0">
           <Image
-            src={props.img || "/placeholder.svg"}
+            src={props.img}
             alt={props.alt}
             className="object-cover w-full h-full"
             width={500}

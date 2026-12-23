@@ -5,6 +5,7 @@ import { LucidePhone } from "lucide-react";
 import { motion } from "motion/react";
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import aboutUsDavid from "../../../../public/david1.webp";
 
 const Hero = () => {
@@ -41,9 +42,14 @@ const Hero = () => {
                 your finances. Your mortgage is a long-term commitment.
               </p>
 
-              <Button className="w-full sm:w-auto bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base font-sans">
-                Have a Chat with David
-                <LucidePhone />
+              <Button
+                asChild
+                className="w-full sm:w-auto bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base font-sans"
+              >
+                <Link href="/contact">
+                  Have a Chat with David
+                  <LucidePhone />
+                </Link>
               </Button>
             </div>
           </motion.div>
@@ -56,7 +62,7 @@ const Hero = () => {
             <div className="w-full h-full max-h-[100px] absolute bottom-0 p-3">
               <div className="w-full h-full bg-white/90 rounded-lg z-50 p-4 flex gap-3 items-center">
                 <div className="flex flex-col">
-                  <h4 className="text-3xl font-serif">David Gollick</h4>
+                  <p className="text-3xl font-serif text-black">David Gollick</p>
                   <p className="font-sans text-gray-600">
                     DSG&apos;s Principal
                   </p>

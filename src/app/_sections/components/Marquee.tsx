@@ -36,7 +36,7 @@ const ReviewCard = ({
           width="32"
           height="32"
           alt={`Image of ${name}`}
-          src={img || "/placeholder.svg"}
+          src={img || "/icon-96.png"}
         />
         <div className="flex flex-col">
           <figcaption className="text-sm font-serif">{name}</figcaption>

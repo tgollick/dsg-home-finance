@@ -14,6 +14,11 @@ type Review = {
 };
 
 export const updateReviews = async (reviews: Review[]) => {
+  if (!reviews.length) {
+    console.warn("Skipping review update: no reviews returned from Google.");
+    return;
+  }
+
   try {
     await prisma.review.deleteMany({});
 

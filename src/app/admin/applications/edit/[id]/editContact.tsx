@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { z } from "zod";
 import { trpc } from "../../../../../../utils/providers/TrpcProviders";
 import { useForm } from "react-hook-form";
@@ -42,9 +42,6 @@ type FormValues = z.infer<typeof formSchema>;
 const EditForm = ({ userId }: { userId: string }) => {
   const router = useRouter();
 
-  const [editLoading, setEditLoading] = useState(false);
-  const [deleteLoading, setDeleteLoading] = useState(false);
-
   const utils = trpc.useUtils();
 
   const { data, isLoading, error } = trpc.contactRouter.getContact.useQuery({
@@ -60,6 +57,7 @@ const EditForm = ({ userId }: { userId: string }) => {
         title: "Contact Updated",
         description: "Your contact has been updated successfully.",
       });
+      router.push("/admin/applications");
     },
     onError: () => {
       toast({
@@ -78,6 +76,7 @@ const EditForm = ({ userId }: { userId: string }) => {
         title: "Contact Deleted Successfully",
         description: "You have successfully deleted the contact.",
       });
+      router.push("/admin/applications");
     },
     onError: () => {
       toast({
@@ -113,8 +112,6 @@ const EditForm = ({ userId }: { userId: string }) => {
   }, [data, form]);
 
   const onSubmit = (values: FormValues) => {
-    setEditLoading(true);
-
     const now = new Date().toISOString();
 
     editContact.mutate({
@@ -123,9 +120,6 @@ const EditForm = ({ userId }: { userId: string }) => {
       other: values.other || "",
       updatedAt: now,
     });
-
-    setEditLoading(false);
-    router.push("/admin/applications");
   };
 
   if (isLoading) {
@@ -277,8 +271,8 @@ const EditForm = ({ userId }: { userId: string }) => {
                 <CardDescription>Save updates or remove this contact.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Button type="submit" disabled={editLoading} className="w-full">
-                  {editLoading ? (
+                <Button type="submit" disabled={editContact.isPending} className="w-full">
+                  {editContact.isPending ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
                       Saving contact...
@@ -296,15 +290,13 @@ const EditForm = ({ userId }: { userId: string }) => {
                   variant="outline"
                   className="w-full border-destructive/30 text-destructive hover:bg-destructive hover:text-destructive-foreground"
                   onClick={() => {
-                    setDeleteLoading(true);
                     deleteContact.mutate({
                       contactId: data.id,
                     });
-                    router.push("/admin/applications");
                   }}
-                  disabled={deleteLoading}
+                  disabled={deleteContact.isPending}
                 >
-                  {deleteLoading ? (
+                  {deleteContact.isPending ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
                       Deleting contact...

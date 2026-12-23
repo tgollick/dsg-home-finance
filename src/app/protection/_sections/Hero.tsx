@@ -4,12 +4,10 @@ import { Button } from "@/components/ui/button";
 import { LucideHousePlus, LucideMoveRight } from "lucide-react";
 import { motion } from "motion/react";
 import React from "react";
+import Link from "next/link";
 import MortgageCalculator from "../../_sections/components/MortgageCalculator";
-import { useRouter } from "next/navigation";
 
 const Hero = () => {
-  const router = useRouter();
-
   return (
     <div className="relative w-full h-fit bg-[#1e1e1e] flex items-center justify-center">
       <div className="w-full h-full z-0 tech-background absolute opacity-10"></div>
@@ -42,11 +40,13 @@ const Hero = () => {
             </p>
 
             <Button
-              onClick={() => router.push("/contact")}
+              asChild
               className="w-full sm:w-auto bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base font-sans"
             >
-              Find The Right Protection For You
-              <LucideMoveRight />
+              <Link href="/contact">
+                Find The Right Protection For You
+                <LucideMoveRight />
+              </Link>
             </Button>
           </motion.div>
           <motion.div

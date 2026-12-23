@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { FAQSchema } from "@/components/StructuredData";
 
 const faqData = [
   {
@@ -41,6 +42,7 @@ const faqData = [
 export default function FAQ() {
   return (
     <div className="w-full bg-[#1e1e1e] relative z-0">
+      <FAQSchema items={faqData} />
       <div className="absolute inset-0 bg-gradient-to-t from-[#F49FB7]/10 to-[#1e1e1e]/60 z-[-5]"></div>
       <div className="grid-background absolute w-full h-full opacity-5 z-[-10]" />
       <section className="max-w-[1400px] mx-auto pt-14 pb-20 px-6">

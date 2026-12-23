@@ -1,10 +1,11 @@
 import { buildMetadata } from "@/lib/metadata";
+import { BreadcrumbSchema } from "@/components/StructuredData";
 import Hero from "./_sections/Hero";
 import { TimelineSection } from "./_sections/TimelineSection";
 import NavBar from "@/components/NavBar";
 import CTA from "../mortgages/_sections/CTA";
 import { Footer } from "../_sections/components/Footer";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = buildMetadata({
   title: "About David Gollick | Mortgage Broker in Margate | DSG Home Finance",
@@ -17,6 +18,12 @@ export const metadata: Metadata = buildMetadata({
 export default function About() {
   return (
     <main>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ]}
+      />
       <NavBar />
       <Hero />
       <TimelineSection />
@@ -24,5 +31,5 @@ export default function About() {
       <Footer />
     </main>
   );
-};
+}
 

@@ -20,7 +20,7 @@ export const blogRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ input, ctx }) => {
-      const sanatizedContent = sanitizeHtml(input.content);
+      const sanitizedContent = sanitizeHtml(input.content);
       const slug = input.title
         .toLowerCase()
         .trim()
@@ -35,7 +35,7 @@ export const blogRouter = createTRPCRouter({
             author: input.author,
             metaTitle: input.metaTitle,
             metaDescription: input.metaDescription,
-            content: sanatizedContent,
+            content: sanitizedContent,
             slug,
           },
         });
@@ -110,27 +110,29 @@ export const blogRouter = createTRPCRouter({
 
         return blogPost;
       } catch (err) {
-        console.log(`Error retreiving blog post: ${err}`);
+        console.log(`Error retrieving blog post: ${err}`);
         throw new TRPCError({
-          message: `Error retreiving blog post: ${err}`,
+          message: `Error retrieving blog post: ${err}`,
           code: "NOT_FOUND",
         });
       }
     }),
   getAllBlogs: publicProcedure.query(async ({ ctx }) => {
     try {
-      const allBlogs = ctx.prisma.blogPost.findMany();
+      const allBlogs = await ctx.prisma.blogPost.findMany({
+        orderBy: { createdAt: "desc" },
+      });
 
       return allBlogs;
     } catch (err) {
-      console.log(`Error retreiving all blog posts: ${err}`);
+      console.log(`Error retrieving all blog posts: ${err}`);
       throw new TRPCError({
-        message: `Error retreiving all the blog posts: ${err}`,
+        message: `Error retrieving all the blog posts: ${err}`,
         code: "INTERNAL_SERVER_ERROR",
       });
     }
   }),
-  deleteBlog: publicProcedure
+  deleteBlog: protectedProcedure
     .input(
       z.object({
         slug: z.string(),

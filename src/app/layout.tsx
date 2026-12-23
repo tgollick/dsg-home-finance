@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { TRPCProvider } from "../../utils/providers/TrpcProviders";
 import { Toaster } from "@/components/ui/toaster";
@@ -21,13 +21,46 @@ const dmSerifDisplay = DM_Serif_Display({
   display: "swap",
 });
 
-export const metadata: Metadata = buildMetadata({
-  title: "Mortgage Broker in Margate, Kent | DSG Home Finance",
-  description:
-    "Independent mortgage broker in Margate serving Thanet and Kent. Whole-of-market access, 5-star rated, 20+ years experience. Book a free chat with David.",
-  image: "/og-home.jpg",
-  path: "/",
-});
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#1e1e1e" },
+    { media: "(prefers-color-scheme: dark)", color: "#1e1e1e" },
+  ],
+};
+
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: "Mortgage Broker in Margate, Kent | DSG Home Finance",
+    description:
+      "Independent mortgage broker in Margate serving Thanet and Kent. Whole-of-market access, 5-star rated, 20+ years' experience. Book a free chat with David.",
+    image: "/og-home.jpg",
+    path: "/",
+  }),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      {
+        url: "/icon-light.png",
+        sizes: "96x96",
+        type: "image/png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icon-dark.png",
+        sizes: "96x96",
+        type: "image/png",
+        media: "(prefers-color-scheme: dark)",
+      },
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+};
 
 export default function RootLayout({
   children,
@@ -35,16 +68,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="no-scrollbar" suppressHydrationWarning>
+    <html lang="en-GB" className="no-scrollbar" suppressHydrationWarning>
       <body
         className={`no-scrollbar h-full w-full ${dmSans.variable} ${dmSerifDisplay.variable}`}
       >
         <TRPCProvider>
-          <main className="flex-1 overflow-auto">
+          <div className="flex-1 overflow-auto">
             {children}
             <SpeedInsights />
             <Analytics />
-          </main>
+          </div>
         </TRPCProvider>
         <Toaster />
       </body>

@@ -21,7 +21,7 @@ function ProtectionProducts() {
               <p className="text-sm sm:text-base font-sans mb-4">
                 These are the most popular and most important protection
                 products to purchase alongside a mortgage to ensure protection
-                in any future situations that can effect your income and ability
+                in any future situations that can affect your income and ability
                 to pay your mortgage.
               </p>
             </div>

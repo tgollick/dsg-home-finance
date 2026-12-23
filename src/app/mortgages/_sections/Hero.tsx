@@ -8,12 +8,10 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import React from "react";
+import Link from "next/link";
 import MortgageCalculator from "../../_sections/components/MortgageCalculator";
-import { useRouter } from "next/navigation";
 
 const Hero = () => {
-  const router = useRouter();
-
   const handleScroll = (targetId: string) => {
     const targetElement = document.getElementById(targetId);
 
@@ -66,11 +64,13 @@ const Hero = () => {
                 <LucideHouse />
               </Button>
               <Button
-                onClick={() => router.push("/contact")}
+                asChild
                 className="w-full sm:w-auto bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base"
               >
-                Make Yours Next
-                <LucideMoveRight />
+                <Link href="/contact">
+                  Make Yours Next
+                  <LucideMoveRight />
+                </Link>
               </Button>
             </div>
           </motion.div>

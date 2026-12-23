@@ -50,7 +50,7 @@ const formSchema = z.object({
     .min(1, { message: "Please enter your current situation" }),
   specificQuestions: z.string(),
   date: z.date({
-    required_error: "A date of birth is required.",
+    required_error: "Please select a preferred appointment date.",
   }),
   time: z.string().min(1, { message: "Please enter a time" }),
 });
@@ -81,7 +81,7 @@ export function ContactForm() {
       toast({
         title: "Contact Message Error",
         description:
-          "Your contact has not been sent. Please contact David at enquires@dsghomefinance.co.uk",
+          "Your contact has not been sent. Please contact David at david@dsgmortgages.com",
         variant: "destructive",
       });
       setLoading(false);
@@ -204,11 +204,11 @@ export function ContactForm() {
               name="firstName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-base">Fullname</FormLabel>
+                  <FormLabel className="text-base">Full Name</FormLabel>
                   <FormControl>
                     <Input
                       className="py-6 bg-gray-200"
-                      placeholder="First Name"
+                      placeholder="Full Name"
                       {...field}
                     />
                   </FormControl>
@@ -267,7 +267,7 @@ export function ContactForm() {
                     />
                   </FormControl>
                   <FormDescription>
-                    For example, First Time Buyer, Selling House, Remortaging
+                    For example, First-Time Buyer, Selling House, Remortgaging
                   </FormDescription>
                   <FormMessage />
                 </FormItem>

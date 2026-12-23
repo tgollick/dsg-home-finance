@@ -10,19 +10,26 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { buildMetadata } from "@/lib/metadata";
-import { Metadata } from "next";
+import { BreadcrumbSchema } from "@/components/StructuredData";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact David | Book a Free Mortgage Consultation | DSG Home Finance Margate",
+  title: "Privacy & Cookies Policy | DSG Home Finance",
   description:
-    "Book a free, no-obligation mortgage consultation with David in Margate. Independent, whole-of-market advice for first-time buyers, remortgages, buy-to-let and protection.",
-  image: "/og-contact.jpg",
-  path: "/contact",
+    "Read how DSG Home Finance collects, uses, and protects your personal information in accordance with UK GDPR and FCA regulations.",
+  image: "/og-default.jpg",
+  path: "/privacy",
 });
 
 const Privacy = () => {
   return (
-    <div className="relative w-full h-full bg-[#1e1e1e] text-white font-sans">
+    <main className="relative w-full h-full bg-[#1e1e1e] text-white font-sans">
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ]}
+      />
       <NavBar />
 
       <div
@@ -42,7 +49,12 @@ const Privacy = () => {
             Privacy & Cookies Policy
           </h1>
           <p className="text-muted-foreground">
-            Last updated: {new Date().toLocaleDateString()}
+            Last updated:{" "}
+            {new Date().toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
           </p>
         </div>
 
@@ -201,7 +213,7 @@ const Privacy = () => {
               For any privacy-related queries or to exercise your rights,
               contact us at:
             </p>
-            <p className="font-bold">Email: enquires@dsghomefinance.co.uk</p>
+            <p className="font-bold">Email: david@dsgmortgages.com</p>
             <p className="font-bold">
               Address: 139 Westbrook Avenue, Margate, Kent, CT9 5HH
             </p>
@@ -210,7 +222,7 @@ const Privacy = () => {
       </section>
       <CTA />
       <Footer />
-    </div>
+    </main>
   );
 };
 

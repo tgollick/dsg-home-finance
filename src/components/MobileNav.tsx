@@ -1,5 +1,8 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { redirect, usePathname } from "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "./ui/button";
 
 const menuItems = [
@@ -25,7 +28,7 @@ const itemVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
-export function MobileNav() {
+export function MobileNav({ onClose }: { onClose?: () => void }) {
   const pathname = usePathname();
   return (
     <motion.div
@@ -35,30 +38,36 @@ export function MobileNav() {
       exit="hidden"
       variants={containerVariants}
     >
-      <nav className="flex flex-col items-center space-y-10 text-white font-serif">
-        {menuItems.map((item, index) => {
+      <nav
+        aria-label="Mobile navigation"
+        className="flex flex-col items-center space-y-10 text-white font-serif"
+      >
+        {menuItems.map((item) => {
           const activeClass =
-            pathname === item.href &&
-            " font-bold text-[#F49FB7] hover:text-[#f281a4]";
+            pathname === item.href
+              ? " font-bold text-[#F49FB7] hover:text-[#f281a4]"
+              : "";
 
           return (
-            <motion.a
-              key={index}
-              href={item.href}
-              className={`text-4xl hover:text-gray-200 transition-colors${activeClass}`}
-              variants={itemVariants}
-            >
-              {item.name}
-            </motion.a>
+            <motion.div key={item.href} variants={itemVariants}>
+              <Link
+                href={item.href}
+                onClick={onClose}
+                className={`text-4xl hover:text-gray-200 transition-colors${activeClass}`}
+              >
+                {item.name}
+              </Link>
+            </motion.div>
           );
         })}
         <motion.div variants={itemVariants}>
           <Button
-            key="cta"
-            onClick={() => redirect("/contact")}
+            asChild
             className="w-auto bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-4xl px-10 py-8 gap-4 rounded-full"
           >
-            Book a Call
+            <Link href="/contact" onClick={onClose}>
+              Book a Call
+            </Link>
           </Button>
         </motion.div>
       </nav>

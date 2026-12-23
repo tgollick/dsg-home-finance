@@ -13,6 +13,8 @@ import CTA from "./mortgages/_sections/CTA";
 import { Metadata } from "next";
 import { MortgageBrokerSchema } from "@/components/StructuredData";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = buildMetadata({
   title: "Mortgage Broker in Margate, Kent | DSG Home Finance",
   description:

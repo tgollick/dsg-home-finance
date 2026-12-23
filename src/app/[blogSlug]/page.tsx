@@ -13,6 +13,8 @@ import { BlogPostingSchema, BreadcrumbSchema } from "@/components/StructuredData
 import { format } from "date-fns";
 import { enGB } from "date-fns/locale";
 
+export const revalidate = 3600;
+
 interface PageProps {
   params: Promise<{ blogSlug: string }>;
 }

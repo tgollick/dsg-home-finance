@@ -22,18 +22,18 @@ const stats = [
 const WhyDavid = () => {
   return (
     <div className="border-none w-full flex items-center justify-center bg-white text-black">
-      <section className="py-20 px-6 w-full max-w-[1400px] flex flex-col md:flex-row items-center justify-between gap-24">
-        <div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif leading-tight mb-4">
+      <section className="py-14 sm:py-20 px-5 sm:px-6 w-full max-w-[1400px] flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-20">
+        <div className="w-full">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif leading-tight mb-4">
             Why DSG?
           </h2>
-          <p className="text-sm sm:text-base font-sans mb-4">
+          <p className="text-sm sm:text-base font-sans text-gray-700 mb-4 leading-relaxed">
             I&apos;m David, and I&apos;ve spent the last 20 years helping people
             just like you find their perfect mortgage. I believe in keeping
             things simple, being transparent, and always putting your needs
             first.
           </p>
-          <p className="text-sm sm:text-base font-sans mb-10">
+          <p className="text-sm sm:text-base font-sans text-gray-700 mb-8 sm:mb-10 leading-relaxed">
             As your dedicated mortgage broker, I&apos;ll be with you throughout
             your entire journey &ndash; from our first chat to getting your
             keys. I have direct access to exclusive rates from leading lenders,
@@ -44,12 +44,12 @@ const WhyDavid = () => {
           <Image
             src={whyDavid}
             alt="David Gollick owner of DSG Home Finance"
-            width="1000"
-            height="1000"
-            className="aspect-auto h-full md:hidden mb-10 rounded-lg"
+            width={1000}
+            height={1000}
+            className="w-full max-w-md mx-auto h-auto lg:hidden mb-8 rounded-xl object-cover"
           />
 
-          <div className="flex flex-col sm:flex-row items-center gap-8 mb-10">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-6 mb-8 sm:mb-10 w-full">
             {stats.map((stat) => (
               <StatBox key={stat.title} {...stat} />
             ))}
@@ -68,9 +68,9 @@ const WhyDavid = () => {
         <Image
           src={whyDavid}
           alt="David Gollick owner of DSG Home Finance"
-          width="1000"
-          height="1000"
-          className="aspect-auto w-[70%] hidden lg:block rounded-lg"
+          width={1000}
+          height={1000}
+          className="aspect-auto w-[45%] max-w-lg hidden lg:block rounded-xl object-cover shrink-0"
         />
       </section>
     </div>

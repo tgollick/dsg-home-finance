@@ -73,7 +73,7 @@ export default function RootLayout({
         className={`no-scrollbar h-full w-full ${dmSans.variable} ${dmSerifDisplay.variable}`}
       >
         <TRPCProvider>
-          <div className="flex-1 overflow-auto">
+          <div className="min-h-screen w-full overflow-x-clip">
             {children}
             <SpeedInsights />
             <Analytics />

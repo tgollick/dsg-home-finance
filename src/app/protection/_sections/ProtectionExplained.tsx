@@ -12,21 +12,21 @@ import React from "react";
 const ProtectionExplained = () => {
   return (
     <div className="bg-white w-full h-full">
-      <section className="w-full max-w-[1400px] pb-14 pt-56 sm:pt-48 md:pt-42 lg:pt-36 xl:pt-32 px-6 flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-10 mx-auto">
-        <div className="text-black w-full text-center flex flex-col items-center">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif mb-4">
+      <section className="w-full max-w-[1400px] py-14 sm:py-16 lg:py-20 px-5 sm:px-6 flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-10 mx-auto">
+        <div className="text-black w-full max-w-3xl mx-auto text-center flex flex-col items-center">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif leading-tight mb-4">
             What Are Protection Products?
           </h2>
-          <p className="text-sm sm:text-base font-sans mb-4">
+          <p className="text-sm sm:text-base font-sans text-gray-700 mb-4 leading-relaxed">
             Protection can be confusing. We want to make sure you have full
             understanding of all products offered to you whilst working with DSG
             Home Finance.
           </p>
-          <p className="text-sm sm:text-base font-sans mb-8">
+          <p className="text-sm sm:text-base font-sans text-gray-700 mb-7 sm:mb-8 leading-relaxed">
             Here are some of the core protection products we offer to help keep
             you, your family, and your home secure:
           </p>
-          <div className="text-sm sm:text-base font-sans font-bold flex flex-col gap-4 mb-8 items-center">
+          <div className="text-sm sm:text-base font-sans font-bold flex flex-col gap-3.5 mb-8 items-center">
             <p className="flex items-center gap-2">
               <LucideHeart className="w-5 h-5" fill="#F49FB7" /> Family Income
               Benefit

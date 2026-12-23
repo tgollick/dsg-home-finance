@@ -22,19 +22,19 @@ const Hero = () => {
         }}
       />
 
-      <section className="relative w-full max-w-[1400px] h-full flex items-center justify-center px-6">
-        <div className="w-full mx-auto relative pt-44 pb-44 sm:pb-48 md:pb-56 sm:pt-48 md:pt-56 flex items-center justify-between lg:flex-row flex-col-reverse gap-8">
+      <section className="relative w-full max-w-[1400px] h-full flex items-center justify-center px-5 sm:px-6">
+        <div className="w-full mx-auto relative pt-28 pb-24 sm:pt-36 sm:pb-32 md:pt-44 md:pb-40 flex items-center justify-between lg:flex-row flex-col-reverse gap-8 lg:gap-12">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex flex-col items-center md:items-start gap-8 md:gap-10 text-white text-center lg:text-left max-w-2xl"
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="flex flex-col items-center lg:items-start gap-6 sm:gap-8 text-white text-center lg:text-left max-w-2xl"
           >
             <div className="flex flex-col items-center lg:items-start w-full">
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-serif leading-tight max-w-xl mb-8">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif leading-[1.1] max-w-xl mb-5 sm:mb-8">
                 The Story Behind Your Security
               </h1>
-              <p className="text-sm sm:text-base font-sans mb-10">
+              <p className="text-sm sm:text-base font-sans text-white/90 leading-relaxed mb-7 sm:mb-10">
                 For two decades, David has guided families through mortgages
                 with clarity, not complexity. What began as a one-man mission to
                 simplify homebuying is now a trusted, FCA-regulated firm built
@@ -44,7 +44,7 @@ const Hero = () => {
 
               <Button
                 asChild
-                className="w-full sm:w-auto bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base font-sans"
+                className="w-full sm:w-auto h-11 sm:h-10 px-6 bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base font-sans"
               >
                 <Link href="/contact">
                   Have a Chat with David
@@ -54,27 +54,28 @@ const Hero = () => {
             </div>
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 30}}
-            animate={{ opacity: 1, y: 0}}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="max-w-[400px] h-full relative"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[400px] relative"
           >
-            <div className="w-full h-full max-h-[100px] absolute bottom-0 p-3">
-              <div className="w-full h-full bg-white/90 rounded-lg z-50 p-4 flex gap-3 items-center">
-                <div className="flex flex-col">
-                  <p className="text-3xl font-serif text-black">David Gollick</p>
-                  <p className="font-sans text-gray-600">
-                    DSG&apos;s Principal
-                  </p>
-                </div>
+            <div className="w-full absolute bottom-0 left-0 right-0 p-3 z-20">
+              <div className="w-full bg-white/95 backdrop-blur-sm rounded-lg px-4 py-3 flex flex-col shadow-md">
+                <p className="text-2xl sm:text-3xl font-serif text-black leading-tight">
+                  David Gollick
+                </p>
+                <p className="font-sans text-sm text-gray-600">
+                  DSG&apos;s Principal
+                </p>
               </div>
             </div>
             <Image
               src={aboutUsDavid}
-              width="1000"
-              height="1000"
-              alt="Image of David Gollick the owner of DSG Home Finance"
-              className="object-cover rounded-lg"
+              width={1000}
+              height={1000}
+              alt="David Gollick, Principal of DSG Home Finance"
+              className="object-cover rounded-xl w-full h-auto"
+              priority
             />
           </motion.div>
         </div>

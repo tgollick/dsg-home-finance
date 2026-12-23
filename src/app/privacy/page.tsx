@@ -43,10 +43,10 @@ const Privacy = () => {
       />
 
       <div className="absolute w-full h-full grid-background opacity-10" />
-      <section className="relative mx-auto w-full h-fit max-w-[1400px] pt-32 md:pt-52 pb-20 px-4 z-10">
-        <div className="space-y-4">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif">
-            Privacy & Cookies Policy
+      <section className="relative mx-auto w-full h-fit max-w-[1400px] pt-28 sm:pt-36 md:pt-44 pb-16 sm:pb-20 px-4 sm:px-6 z-10">
+        <div className="space-y-3 sm:space-y-4">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif leading-tight">
+            Privacy &amp; Cookies Policy
           </h1>
           <p className="text-muted-foreground">
             Last updated:{" "}
@@ -213,7 +213,7 @@ const Privacy = () => {
               For any privacy-related queries or to exercise your rights,
               contact us at:
             </p>
-            <p className="font-bold">Email: david@dsgmortgages.com</p>
+            <p className="font-bold break-words">Email: david@dsgmortgages.com</p>
             <p className="font-bold">
               Address: 139 Westbrook Avenue, Margate, Kent, CT9 5HH
             </p>

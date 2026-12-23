@@ -5,13 +5,12 @@ import { LucideHouse, LucideShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
 import React from "react";
 import Link from "next/link";
-import MortgageCalculator from "./components/MortgageCalculator";
 
 const Hero = () => {
   return (
-    <div className=" w-full h-fit relative bg-[#1e1e1e] bg-[url('/MargateHeroBG.png')] bg-cover bg-bottom flex items-center justify-center">
-      <MortgageCalculator />
-       <div className="absolute w-full h-full bg-gradient-to-t from-[#F49FB7]/10 to-[#1e1e1e]/60" />     <div
+    <div className="w-full h-fit relative bg-[#1e1e1e] bg-[url('/MargateHeroBG.png')] bg-cover bg-bottom flex items-center justify-center">
+      <div className="absolute w-full h-full bg-gradient-to-t from-[#F49FB7]/10 to-[#1e1e1e]/65" />
+      <div
         className="absolute inset-0 z-0 opacity-20"
         style={{
           backgroundImage: `
@@ -20,28 +19,28 @@ const Hero = () => {
           backgroundSize: "100% 100%",
         }}
       />
-      <section className="relative w-full max-w-[1400px] h-full flex items-center justify-center px-6">
+      <section className="relative w-full max-w-[1400px] h-full flex items-center justify-center px-5 sm:px-6">
         {/* Content Container with max-width for larger screens */}
-        <div className="w-full mx-auto relative pt-40 pb-[440px] sm:pb-72 md:pb-62 sm:pt-52 md:pt-64 lg:py-72">
+        <div className="w-full mx-auto relative pt-28 pb-28 sm:pt-36 sm:pb-32 md:pt-44 md:pb-36 lg:pt-52 lg:pb-44">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex flex-col items-center md:items-start gap-8 md:gap-10 text-white text-center md:text-left max-w-2xl"
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="flex flex-col items-center md:items-start gap-6 sm:gap-8 text-white text-center md:text-left max-w-2xl"
           >
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-serif leading-tight max-w-xl">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif leading-[1.1] max-w-xl">
               Mortgage Advice <span className="italic">you</span> can trust
             </h1>
-            <p className="text-sm sm:text-base font-sans">
-              With years of experience, DSG Home Finance specializes in finding
+            <p className="text-sm sm:text-base font-sans text-white/90 leading-relaxed max-w-xl">
+              With years of experience, DSG Home Finance specialises in finding
               the right products to suit your unique needs. No matter your
-              circumstances DSG is committed to pairing you with tailored
+              circumstances, DSG is committed to pairing you with tailored
               solutions that keep you confident, happy, and protected.
             </p>
-            <div className="font-sans flex sm:flex-row flex-col items-center gap-3 w-full">
+            <div className="font-sans flex sm:flex-row flex-col items-center gap-3 w-full sm:w-auto">
               <Button
                 asChild
-                className="w-full sm:w-auto text-black bg-white hover:bg-gray-200 transition text-sm md:text-base"
+                className="w-full sm:w-auto h-11 sm:h-10 px-6 text-black bg-white hover:bg-gray-200 transition text-sm md:text-base"
               >
                 <Link href="/mortgages">
                   Explore Mortgages
@@ -50,7 +49,7 @@ const Hero = () => {
               </Button>
               <Button
                 asChild
-                className="w-full sm:w-auto bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base"
+                className="w-full sm:w-auto h-11 sm:h-10 px-6 bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base"
               >
                 <Link href="/protection">
                   Explore Protection

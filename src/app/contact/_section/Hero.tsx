@@ -2,35 +2,32 @@
 
 import { motion } from "motion/react";
 import React from "react";
-import { ContactForm } from "../_components/ContactForm";
 
 const Hero = () => {
   return (
-    <div className="w-full h-fit relative bg-[#1e1e1e] bg-[url('https://images.unsplash.com/photo-1471958680802-1345a694ba6d?q=80&w=1866&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')] bg-opacity-20 bg-cover bg-bottom flex items-center justify-center">
-      <div className="absolute inset-0 bg-gradient-to-t from-[#F49FB7]/10 to-[#1e1e1e]/60"></div>
-      <section className="relative w-full max-w-[1400px] h-full flex items-center justify-center px-6">
-        {/* Content Container with max-width for larger screens */}
-        <div className="w-full mx-auto relative pt-40 pb-[41rem] sm:pt-52 md:pt-64 lg:pt-72 xl:pb-80">
-          <ContactForm />
+    <div className="w-full h-fit relative bg-[#1e1e1e] bg-[url('https://images.unsplash.com/photo-1471958680802-1345a694ba6d?q=80&w=1866&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')] bg-cover bg-bottom flex items-center justify-center">
+      <div className="absolute inset-0 bg-gradient-to-t from-[#F49FB7]/10 to-[#1e1e1e]/70" />
+      <section className="relative w-full max-w-[1400px] h-full flex items-center justify-center px-5 sm:px-6">
+        <div className="w-full mx-auto relative pt-28 pb-24 sm:pt-36 sm:pb-28 md:pt-44 md:pb-32 lg:pt-48 lg:pb-36">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex flex-col items-center md:items-start gap-8 md:gap-10 text-white text-center md:text-left max-w-[700px]"
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="flex flex-col items-center lg:items-start gap-6 sm:gap-8 text-white text-center lg:text-left max-w-[660px] mx-auto lg:mx-0"
           >
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-serif leading-tight w-full">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif leading-[1.1] w-full">
               Your Mortgage Questions,{" "}
               <span className="border-b-4 border-[#E5A1B7]">Answered</span>
             </h1>
             <div>
-              <p className="text-sm sm:text-base font-sans font-bold text-[#F49FB7] mb-4">
+              <p className="text-sm sm:text-base font-sans font-bold text-[#F49FB7] mb-3 sm:mb-4">
                 Have a question about rates, protection plans, or your
                 application?
               </p>
-              <p className="text-sm sm:text-base font-sans">
-                Fill out the form below, and David’s team will get back to you
-                within 24 hours. No pressure, just expert guidance tailored to
-                your needs.
+              <p className="text-sm sm:text-base font-sans text-white/90 leading-relaxed">
+                Fill out the form below, and David&apos;s team will get back to
+                you within 24 hours. No pressure, just expert guidance tailored
+                to your needs.
               </p>
             </div>
           </motion.div>

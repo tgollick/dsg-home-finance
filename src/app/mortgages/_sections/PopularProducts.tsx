@@ -11,12 +11,12 @@ const PopularProducts = () => {
       id="popular-products"
       className="border-none w-full flex items-center justify-center bg-white text-black"
     >
-      <section className="pb-20 pt-56 sm:pt-48 md:pt-42 lg:pt-36 xl:pt-32 px-6 w-full max-w-[1400px] flex flex-col items-center gap-8">
+      <section className="py-14 sm:py-16 lg:py-20 px-5 sm:px-6 w-full max-w-[1400px] flex flex-col items-center gap-8">
         <div className="text-black text-center w-full max-w-[800px]">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif leading-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif leading-tight mb-3 sm:mb-4">
             Popular Products
           </h2>
-          <p className="text-sm sm:text-base font-sans">
+          <p className="text-sm sm:text-base font-sans text-gray-700 leading-relaxed">
             We offer a comprehensive range of products designed to suit
             virtually any need or situation. However, some options stand out as
             favourites among our clients. Below, you will find an overview of the

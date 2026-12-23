@@ -5,13 +5,11 @@ import { LucideHousePlus, LucideMoveRight } from "lucide-react";
 import { motion } from "motion/react";
 import React from "react";
 import Link from "next/link";
-import MortgageCalculator from "../../_sections/components/MortgageCalculator";
 
 const Hero = () => {
   return (
     <div className="relative w-full h-fit bg-[#1e1e1e] flex items-center justify-center">
       <div className="w-full h-full z-0 tech-background absolute opacity-10"></div>
-      <MortgageCalculator />
 
       <div
         className="absolute inset-0 z-0 opacity-25"
@@ -23,25 +21,25 @@ const Hero = () => {
         }}
       />
 
-      <section className="relative w-full max-w-[1400px] h-full flex items-center justify-center px-6">
-        <div className="w-full mx-auto relative pt-44 pb-[440px] sm:pb-72 md:pb-64 sm:pt-48 md:pt-56 flex items-center justify-between gap-10">
+      <section className="relative w-full max-w-[1400px] h-full flex items-center justify-center px-5 sm:px-6">
+        <div className="w-full mx-auto relative pt-28 pb-28 sm:pt-36 sm:pb-32 md:pt-44 md:pb-36 lg:pt-48 lg:pb-40 flex items-center justify-between gap-10">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex flex-col items-center md:items-start gap-6 md:gap-8 text-white text-center md:text-left w-full"
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="flex flex-col items-center md:items-start gap-6 sm:gap-8 text-white text-center md:text-left w-full"
           >
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-serif leading-tight w-full">
-              Life is Unpredictable - Protect What Matters Most
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif leading-[1.1] w-full max-w-2xl">
+              Life is Unpredictable — Protect What Matters Most
             </h1>
-            <p className="text-sm sm:text-base font-sans max-w-xl">
+            <p className="text-sm sm:text-base font-sans text-white/90 max-w-xl leading-relaxed">
               Your mortgage is a long-term commitment. Let’s make sure you’re
               covered if life takes an unexpected turn.
             </p>
 
             <Button
               asChild
-              className="w-full sm:w-auto bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base font-sans"
+              className="w-full sm:w-auto h-11 sm:h-10 px-6 bg-[#F49FB7] text-white hover:bg-[#f281a4] transition text-sm md:text-base font-sans"
             >
               <Link href="/contact">
                 Find The Right Protection For You

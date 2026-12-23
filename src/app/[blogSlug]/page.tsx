@@ -32,7 +32,12 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { blogSlug } = await params;
-  const blogPost = await ssrTrpc.blogRouter.getBlog({ slug: blogSlug });
+  let blogPost = null;
+  try {
+    blogPost = await ssrTrpc.blogRouter.getBlog({ slug: blogSlug });
+  } catch {
+    blogPost = null;
+  }
 
   if (!blogPost) {
     return buildMetadata({
@@ -58,7 +63,12 @@ export default async function Page({
   params,
 }: PageProps): Promise<JSX.Element> {
   const { blogSlug } = await params;
-  const blogPost = await ssrTrpc.blogRouter.getBlog({ slug: blogSlug });
+  let blogPost = null;
+  try {
+    blogPost = await ssrTrpc.blogRouter.getBlog({ slug: blogSlug });
+  } catch {
+    blogPost = null;
+  }
 
   if (!blogPost) {
     notFound();
@@ -98,20 +108,20 @@ export default async function Page({
       />
 
       <div className="absolute w-full h-full grid-background opacity-10" />
-      <article className="w-full h-fit max-w-[1400px] pt-32 md:pt-52 pb-20 px-4 z-50">
-        <Card className="w-full p-4 md:p-10 bg-[#272727] border-[#3f3f3f] text-white bg-opacity-60 font-sans">
-          <div className="flex flex-col-reverse md:flex-row md:justify-between items-center gap-8 mb-8 w-full">
-            <div className="flex-1">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 font-serif">
+      <article className="w-full h-fit max-w-[1400px] pt-28 sm:pt-36 md:pt-44 pb-16 sm:pb-20 px-4 sm:px-6 z-50">
+        <Card className="w-full p-5 sm:p-6 md:p-10 bg-[#272727] border-[#3f3f3f] text-white bg-opacity-60 font-sans">
+          <div className="flex flex-col-reverse md:flex-row md:justify-between items-start md:items-center gap-6 sm:gap-8 mb-8 w-full">
+            <div className="flex-1 w-full">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold mb-5 sm:mb-6 font-serif leading-tight">
                 {blogPost.title}
               </h1>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
                 <Image
                   src={davidAuthorImage}
                   alt="David Gollick, Principal Mortgage Broker at DSG Home Finance"
                   width={300}
                   height={300}
-                  className="rounded-full aspect-square w-14"
+                  className="rounded-full aspect-square w-12 sm:w-14 shrink-0"
                   priority
                 />
                 <div className="flex flex-col justify-evenly">
@@ -127,13 +137,13 @@ export default async function Page({
                 </div>
               </div>
             </div>
-            <div className="w-full max-w-[500px] h-[300px]">
+            <div className="w-full md:max-w-[500px] h-52 sm:h-72 md:h-[300px]">
               <Image
                 src={blogPost.image || "/og-default.jpg"}
                 width={500}
                 height={500}
                 alt={blogPost.title}
-                className="rounded-md object-cover w-full h-full"
+                className="rounded-lg object-cover w-full h-full"
               />
             </div>
           </div>

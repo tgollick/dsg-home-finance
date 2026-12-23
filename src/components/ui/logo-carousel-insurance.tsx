@@ -74,7 +74,7 @@ export function LogoCarousel({ columns = 2 }: { columns?: number }) {
   }, []);
 
   return (
-    <div className="flex justify-center gap-4 py-8">
+    <div className="flex flex-wrap justify-center gap-3 sm:gap-4 py-6 sm:py-8">
       {logoColumns.map((columnLogos, index) => (
         <LogoColumn
           key={index}
@@ -95,10 +95,11 @@ function LogoColumn({ logos, columnIndex, currentTime }: LogoColumnProps) {
     (currentTime + columnDelay) % (CYCLE_DURATION * logos.length);
   const currentIndex = Math.floor(adjustedTime / CYCLE_DURATION);
   const currentLogo = logos[currentIndex];
+  const isSvg = currentLogo.src.toLowerCase().includes(".svg");
 
   return (
     <motion.div
-      className="relative h-14 w-24 overflow-hidden md:h-24 md:w-48"
+      className="relative h-16 w-36 sm:h-20 sm:w-44 md:h-24 md:w-48 overflow-hidden rounded-xl bg-white/95 px-3 py-2 shadow-sm"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
@@ -110,7 +111,7 @@ function LogoColumn({ logos, columnIndex, currentTime }: LogoColumnProps) {
       <AnimatePresence mode="wait">
         <motion.div
           key={`${currentLogo.id}-${currentIndex}`}
-          className="absolute inset-0 flex items-center justify-center"
+          className="absolute inset-0 flex items-center justify-center p-3"
           initial={{ y: "10%", opacity: 0 }}
           animate={{
             y: "0%",
@@ -130,9 +131,10 @@ function LogoColumn({ logos, columnIndex, currentTime }: LogoColumnProps) {
           <Image
             src={currentLogo.src}
             alt={currentLogo.name}
-            width={120}
-            height={40}
-            className="h-auto w-auto max-h-[80%] max-w-[80%] object-contain"
+            width={140}
+            height={56}
+            unoptimized={isSvg}
+            className="h-auto w-auto max-h-full max-w-full object-contain"
           />
         </motion.div>
       </AnimatePresence>

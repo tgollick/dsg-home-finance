@@ -48,9 +48,9 @@ const CompaniesAndFAQ = () => {
       <FAQSchema items={faqData} />
       <div className="absolute inset-0 bg-gradient-to-t from-[#F49FB7]/10 to-[#1e1e1e]/60 z-[-5]"></div>
       <div className="grid-background absolute w-full h-full opacity-5 z-[-10]" />
-      <section className="mx-auto w-full max-w-[1400px] pb-14 pt-20 px-6 flex flex-col items-center text-center md:gap-10 gap-8">
+      <section className="mx-auto w-full max-w-[1400px] py-14 sm:py-16 px-5 sm:px-6 flex flex-col items-center text-center md:gap-10 gap-8">
         <div className="w-full max-w-[800px] text-white">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif leading-tight mb-6">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif leading-tight mb-4 sm:mb-6">
             Backed by Industry Leaders
           </h2>
           <p className="text-sm sm:text-base font-sans">
@@ -78,9 +78,9 @@ const CompaniesAndFAQ = () => {
           hoverColor={"hover:bg-[#f281a4]"}
         />
       </section>
-      <section className="max-w-[1400px] mx-auto pt-14 pb-20 px-6">
-        <div className="max-w-4xl mx-auto text-center mb-12">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif mb-4 text-white">
+      <section className="max-w-[1400px] mx-auto py-14 sm:py-20 px-5 sm:px-6">
+        <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-12">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif leading-tight mb-4 text-white">
             Frequently Asked Questions
           </h2>
           <p className="text-sm sm:text-base font-sans mb-4 max-w-3xl mx-auto text-white">

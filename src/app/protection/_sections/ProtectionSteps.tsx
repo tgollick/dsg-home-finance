@@ -26,9 +26,9 @@ const steps = [
 const ProtectionSteps = () => {
   return (
     <div className="bg-white w-full h-full">
-      <section className="w-full h-fit max-w-[1400px] pt-14 pb-20 px-6 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10 mx-auto">
+      <section className="w-full h-fit max-w-[1400px] py-14 sm:py-20 px-5 sm:px-6 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10 mx-auto">
         <div className="text-black w-full h-fit">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif mb-4">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif leading-tight mb-4">
             How to Choose the Right Protection
           </h2>
           <p className="text-sm sm:text-base font-sans mb-4">

@@ -26,7 +26,7 @@ const ReviewCard = ({
   return (
     <figure
       className={cn(
-        "relative w-64 cursor-pointer overflow-hidden rounded-xl border p-4",
+        "relative w-[272px] sm:w-64 cursor-pointer overflow-hidden rounded-xl border p-4",
         "border-gray-950/[.1] bg-gray-950/[.01] hover:bg-gray-950/[.05]"
       )}
     >
@@ -103,8 +103,8 @@ export function MarqueeDemo({ reviews, googleReviewsUrl }: Props) {
           />
         ))}
       </Marquee>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-white"></div>
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-white"></div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 md:w-1/4 bg-gradient-to-r from-white"></div>
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 md:w-1/4 bg-gradient-to-l from-white"></div>
     </div>
   );
 }
